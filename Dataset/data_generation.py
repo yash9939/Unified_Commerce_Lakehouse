@@ -7,170 +7,197 @@ from pathlib import Path
 from datetime import datetime, timedelta
 
 # Setting up the Path and Faker Library
-fake = Faker("en_IN")
-Faker.seed(42)
-random.seed(42)
+SEED = 42
+CUSTOMER_COUNT = 1_000
+PRODUCT_COUNT = 200
+STORE_COUNT = 10
+ORDER_COUNT = 5_000
+WEBSITE_EVENT_COUNT = 10_000
 
-base_repo = Path(__file__).resolve().parent
-output_repo = base_repo/"Data"
-output_repo.mkdir(parents=True, exist_ok=True)
+random.seed(SEED)
+Faker.seed(SEED)
+fake = Faker("en_IN")
+fake.seed_instance(SEED)
+
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = BASE_DIR / "Data"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # Customers dataset
 customers = []
 
-for i in range(1, 1001):
-    customers.append({
-        "customer_id" : f"CUST{i:05d}",
-        "first_name" : fake.first_name(),
-        "last_name" : fake.last_name(),
-        "email" : fake.unique.email(),
-        "phone_number" : fake.phone_number(),
-        "city" : fake.city(),
-        "state" : fake.state(),
-        "country" : "India",
-        "registration_date" : fake.date_between(start_date="-3y", end_date="today"),
-    })
+for i in range(1, CUSTOMER_COUNT + 1):
+    customers.append(
+        {
+            "customer_id": f"CUST{i:05d}",
+            "first_name": fake.first_name(),
+            "last_name": fake.last_name(),
+            "email": fake.unique.email(),
+            "phone_number": fake.phone_number(),
+            "city": fake.city(),
+            "state": fake.state(),
+            "country": "India",
+            "registration_date": fake.date_between(start_date="-3y", end_date="today"),
+        }
+    )
 
-    customers_df = pd.DataFrame(customers)
+customers_df = pd.DataFrame(customers)
 
 # Products Dataset
-
 product_catalog = {
     "Electronics": {
         "Samsung": ["Galaxy S25", "Galaxy S24 Ultra", "Galaxy Tab S10", "Galaxy Buds3", "Odyssey Gaming Monitor"],
         "Apple": ["iPhone 16", "iPhone 16 Pro", "MacBook Air M4", "iPad Air", "Apple Watch Series 10"],
         "Sony": ["WH-1000XM5 Headphones", "PlayStation 5", "Bravia 4K TV", "WF-1000XM5 Earbuds"],
-        "Dell": ["Inspiron 15", "XPS 13", "Alienware Gaming Laptop", "Latitude 5450"]
+        "Dell": ["Inspiron 15", "XPS 13", "Alienware Gaming Laptop", "Latitude 5450"],
     },
     "Clothing": {
         "Nike": ["Dri-FIT Training T-Shirt", "Sportswear Club Hoodie", "Air Max Trousers", "Running Jacket"],
         "Adidas": ["Essentials Hoodie", "Originals Track Pants", "3-Stripes T-Shirt", "Training Jacket"],
-        "Puma": ["Graphic Logo T-Shirt", "Athletic Training Hoodie", "Sports Track Pants"]
+        "Puma": ["Graphic Logo T-Shirt", "Athletic Training Hoodie", "Sports Track Pants"],
     },
     "Home Appliances": {
         "Samsung": ["Bespoke Refrigerator", "EcoBubble Washing Machine", "WindFree Air Conditioner"],
         "LG": ["Inverter Refrigerator", "Smart Front Load Washer", "DualCool Air Conditioner", "OLED Smart TV"],
-        "Sony": ["Bravia Smart TV", "Home Theatre System", "Soundbar HT-S2000"]
+        "Sony": ["Bravia Smart TV", "Home Theatre System", "Soundbar HT-S2000"],
     },
     "Beauty": {
         "Nivea": ["Soft Moisturizing Cream", "Men Deep Face Wash", "Sun Protect Lotion"],
         "Lakme": ["Absolute Matte Lipstick", "9to5 Primer", "Sun Expert Sunscreen"],
-        "L'Oreal": ["Revitalift Night Cream", "Total Repair Shampoo", "Extraordinary Oil Serum"]
+        "L'Oreal": ["Revitalift Night Cream", "Total Repair Shampoo", "Extraordinary Oil Serum"],
     },
     "Sports": {
         "Nike": ["Air Zoom Pegasus", "Metcon Training Shoes", "Dri-FIT Running Shorts"],
         "Adidas": ["Ultraboost Running Shoes", "Predator Football Boots", "Training Football"],
-        "Puma": ["Future Football Boots", "Velocity Running Shoes", "Training Basketball"]
+        "Puma": ["Future Football Boots", "Velocity Running Shoes", "Training Basketball"],
     },
     "Books": {
         "Penguin": ["The Alchemist", "Atomic Habits", "Rich Dad Poor Dad"],
-        "Harper Collins": ["Ikigai", "The Psychology of Money", "The Subtle Art of Not Giving a F*ck"],
-        "Oxford": ["    ", "Introduction to Algorithms", "Computer Science Fundamentals"]
-    }
+        "HarperCollins": ["Ikigai", "The Psychology of Money", "The Subtle Art of Not Giving a F*ck"],
+        "Oxford": ["Oxford Advanced Learner's Dictionary", "Introduction to Algorithms", "Computer Science Fundamentals"],
+    },
 }
 
 price_ranges = {
-    "Electronics" : (10000, 90000),
-    "Clothing" : (300, 10000),
-    "Home Appliances" : (2000, 100000),
-    "Beauty" : (100, 5000),
-    "Sports" : (500, 20000),
-    "Books" : (150, 3000)
+    "Electronics": (10_000, 150_000),
+    "Clothing": (300, 10_000),
+    "Home Appliances": (2_000, 100_000),
+    "Beauty": (100, 5_000),
+    "Sports": (500, 20_000),
+    "Books": (150, 3_000),
 }
 
+variant_options = {
+    "Electronics": ["128GB", "256GB", "512GB", "Black", "Silver", "Standard", "Pro"],
+    "Clothing": ["Small", "Medium", "Large", "XL", "Black", "Navy"],
+    "Home Appliances": ["200L", "300L", "1.5 Ton", "2 Ton", "Standard", "Premium"],
+    "Beauty": ["50ml", "100ml", "200ml", "Pack of 2", "Pack of 3"],
+    "Sports": ["Size 7", "Size 8", "Size 9", "Size 10", "Medium", "Large"],
+    "Books": ["Paperback", "Hardcover", "Revised Edition", "Illustrated Edition"],
+}
+
+product_options = []
+for category, brands in product_catalog.items():
+    for brand, model_names in brands.items():
+        for model_name in model_names:
+            for variant in variant_options[category]:
+                product_options.append((category, brand, model_name, variant))
+
+if len(product_options) < PRODUCT_COUNT:
+    raise ValueError(
+        f"Product catalog has only {len(product_options)} unique variants; "
+        f"{PRODUCT_COUNT} are required."
+    )
+
+selected_products = random.sample(product_options, PRODUCT_COUNT)
 products = []
+for i, (category, brand, model_name, variant) in enumerate(selected_products, 1):
+    min_price, max_price = price_ranges[category]
+    unit_price = random.randint(min_price, max_price)
+    cost_price = round(unit_price * random.uniform(0.50, 0.80), 2)
 
-for i in range(1, 201):
-    category = random.choice(list(product_catalog.keys()))
-    brand = random.choice(list(product_catalog[category].keys()))
-    available_products = product_catalog[category][brand]
-    product_name = random.choice(available_products)
-
-    min_val, max_val = price_ranges[category]
-    price = random.randint(min_val, max_val)
-
-    products.append({
-        "product_id" : f"PROD{i:04d}",
-        "product_name" : product_name,
-        "category" : category,
-        "brand" : brand,
-        "unit_price" : price,
-        "cost_price" : round(price*random.uniform(0.5, 0.8)),
-        "created_at" : fake.date_time_between(start_date="-3y", end_date="now")
-    })
-
+    products.append(
+        {
+            "product_id": f"PROD{i:04d}",
+            "product_name": f"{model_name} - {variant}",
+            "category": category,
+            "brand": brand,
+            "unit_price": unit_price,
+            "cost_price": cost_price,
+            "created_at": fake.date_time_between(start_date="-3y", end_date="now"),
+        }
+    )
 products_df = pd.DataFrame(products)
 
 # Stores Dataset
 stores = []
-
-for i in range(1, 11):
-    st_name = random.randint(1,5)
-
-    stores.append({
-        "store_id" : f"STORE{1:03d}",
-        "store_name" : f"ShopeSphere Store {st_name}",
-        "city" : fake.city(),
-        "state" : fake.state(),
-        "country" : "India",
-        "opening_date" : fake.date_between(start_date="-3y", end_date="today")
-    })
-
+for i in range(1, STORE_COUNT + 1):
+    city = fake.unique.city()
+    stores.append(
+        {
+            # Important: use i, not the constant 1, to create unique store IDs.
+            "store_id": f"STORE{i:03d}",
+            "store_name": f"ShopSphere {city} Store",
+            "city": city,
+            "state": fake.state(),
+            "country": "India",
+            "opening_date": fake.date_between(start_date="-3y", end_date="today"),
+        }
+    )
 stores_df = pd.DataFrame(stores)
 
 # Stores and Stores Items
 orders = []
 order_items = []
-
 channels = ["ONLINE", "MOBILE", "IN_STORE"]
-
 order_statuses = ["DELIVERED", "SHIPPED", "PROCESSING", "CANCELLED", "RETURNED"]
 
-product_lookup = products_df.set_index("product_id")
+customer_ids = customers_df["customer_id"].tolist()
+store_ids = stores_df["store_id"].tolist()
+product_ids = products_df["product_id"].tolist()
+product_price_lookup = products_df.set_index("product_id")["unit_price"].to_dict()
 
-for i in range(1, 5001):
+for i in range(1, ORDER_COUNT + 1):
     order_id = f"ORD{i:06d}"
-
     channel = random.choice(channels)
+    customer_id = random.choice(customer_ids)
 
-    customer_id = random.choice(customers_df["customer_id"].tolist())
-
-    store_id = (random.choice(stores_df["store_id"].tolist()) if channel == "IN_STORE" else None)
-
+    # Physical store is populated only for in-store purchases.
+    store_id = random.choice(store_ids) if channel == "IN_STORE" else None
     order_date = fake.date_time_between(start_date="-1y", end_date="now")
 
-    order_total = 0
+    selected_product_ids = random.sample(product_ids, random.randint(1, 4))
+    order_total = 0.0
 
-    selected_products = random.sample(products_df["product_id"].tolist(), random.randint(1, 4))
-
-    for j, product_id in enumerate(selected_products, 1):
-        product_price = float(product_lookup.loc[product_id, "unit_price"])
-
+    for line_number, product_id in enumerate(selected_product_ids, 1):
+        unit_price = float(product_price_lookup[product_id])
         quantity = random.randint(1, 5)
-
-        item_total = round(product_price * quantity, 2)
-
+        item_total = round(unit_price * quantity, 2)
         order_total += item_total
 
-        order_items.append({
-            "order_item_id": f"ITEM{i:06d}_{j}",
-            "order_id": order_id,
-            "product_id": product_id,
-            "quantity": quantity,
-            "unit_price": product_price,
-            "item_total": item_total
-        })
+        order_items.append(
+            {
+                "order_item_id": f"ITEM{i:06d}_{line_number}",
+                "order_id": order_id,
+                "product_id": product_id,
+                "quantity": quantity,
+                "unit_price": unit_price,
+                "item_total": item_total,
+            }
+        )
 
-    orders.append({
-        "order_id": order_id,
-        "customer_id": customer_id,
-        "store_id": store_id,
-        "order_date": order_date,
-        "channel": channel,
-        "order_status": random.choice(order_statuses),
-        "total_amount": round(order_total, 2)
-    })
+    orders.append(
+        {
+            "order_id": order_id,
+            "customer_id": customer_id,
+            "store_id": store_id,
+            "order_date": order_date,
+            "channel": channel,
+            "order_status": random.choice(order_statuses),
+            "total_amount": round(order_total, 2),
+        }
+    )
 
 orders_df = pd.DataFrame(orders)
 order_items_df = pd.DataFrame(order_items)
