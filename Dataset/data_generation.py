@@ -8,18 +8,12 @@ from datetime import datetime, timedelta
 
 # Setting up the Path and Faker Library
 fake = Faker("en_IN")
-fake.seed(42)
+Faker.seed(42)
 random.seed(42)
 
-base_repo = Path(__file__).resolver().parent
+base_repo = Path(__file__).resolve().parent
 output_repo = base_repo/"Data"
-output_repo.mkdir(parents=True, exists_ok=True)
-
-NUM_CUSTOMERS = 1000
-NUM_PRODUCTS = 200
-NUM_STORES = 10
-NUM_ORDERS = 5000
-NUM_WEBSITE_EVENTS = 10000
+output_repo.mkdir(parents=True, exist_ok=True)
 
 
 # Customers dataset
@@ -35,7 +29,7 @@ for i in range(1, 1001):
         "city" : fake.city(),
         "state" : fake.state(),
         "country" : "India",
-        "registration_date" : fake.date.between(start_date="-3y", end_date="today"),
+        "registration_date" : fake.date_between(start_date="-3y", end_date="today"),
     })
 
     customers_df = pd.DataFrame(customers)
@@ -125,4 +119,137 @@ for i in range(1, 11):
 
 stores_df = pd.DataFrame(stores)
 
+# Stores and Stores Items
+orders = []
+order_items = []
+
+channels = ["ONLINE", "MOBILE", "IN_STORE"]
+
+order_statuses = ["DELIVERED", "SHIPPED", "PROCESSING", "CANCELLED", "RETURNED"]
+
+product_lookup = products_df.set_index("product_id")
+
+for i in range(1, 5001):
+    order_id = f"ORD{i:06d}"
+
+    channel = random.choice(channels)
+
+    customer_id = random.choice(customers_df["customer_id"].tolist())
+
+    store_id = (random.choice(stores_df["store_id"].tolist()) if channel == "IN_STORE" else None)
+
+    order_date = fake.date_time_between(start_date="-1y", end_date="now")
+
+    order_total = 0
+
+    selected_products = random.sample(products_df["product_id"].tolist(), random.randint(1, 4))
+
+    for j, product_id in enumerate(selected_products, 1):
+        product_price = float(product_lookup.loc[product_id, "unit_price"])
+
+        quantity = random.randint(1, 5)
+
+        item_total = round(product_price * quantity, 2)
+
+        order_total += item_total
+
+        order_items.append({
+            "order_item_id": f"ITEM{i:06d}_{j}",
+            "order_id": order_id,
+            "product_id": product_id,
+            "quantity": quantity,
+            "unit_price": product_price,
+            "item_total": item_total
+        })
+
+    orders.append({
+        "order_id": order_id,
+        "customer_id": customer_id,
+        "store_id": store_id,
+        "order_date": order_date,
+        "channel": channel,
+        "order_status": random.choice(order_statuses),
+        "total_amount": round(order_total, 2)
+    })
+
+orders_df = pd.DataFrame(orders)
+order_items_df = pd.DataFrame(order_items)
+
+# Payments Dataset
+payments = []
+
+for _, order in orders_df.iterrows():
+    payment_date = order["order_date"] + timedelta(minutes=random.randint(1, 60))
+
+    payments.append({
+        "payment_id": f"PAY{len(payments) + 1:06d}",
+        "order_id": order["order_id"],
+        "payment_date": payment_date,
+        "payment_method": random.choice(["UPI", "CARD", "CASH", "WALLET"]),
+        "amount": order["total_amount"],
+        "payment_status": random.choices(["SUCCESS", "FAILED", "REFUNDED"], weights=[90, 7, 3])[0]
+    })
+
+payments_df = pd.DataFrame(payments)
+
+# Inventory Dataset
+inventory = []
+
+for _, product in products_df.iterrows():
+    for _, store in stores_df.iterrows():
+        inventory.append({
+            "inventory_id": f"INV{len(inventory) + 1:06d}",
+            "product_id": product["product_id"],
+            "store_id": store["store_id"],
+            "stock_quantity": random.randint(0, 500),
+            "reorder_level": random.randint(10, 50),
+            "updated_at": fake.date_time_between(start_date="-30d", end_date="now")
+        })
+
+inventory_df = pd.DataFrame(inventory)
+
+# Website Events Dataset
+website_events = []
+
+event_types = ["VIEW", "ADD_TO_CART", "PURCHASE"]
+
+for i in range(1, 10001):
+    website_events.append({
+        "event_id": f"EVT{i:07d}",
+        "customer_id": (
+            random.choice(customers_df["customer_id"].tolist())
+            if random.random() > 0.15
+            else None
+        ),
+        "session_id": f"SESSION{random.randint(1, 3000):05d}",
+        "product_id": (
+            random.choice(products_df["product_id"].tolist())
+            if random.random() > 0.10
+            else None
+        ),
+        "event_type": random.choice(event_types),
+        "event_timestamp": fake.date_time_between(start_date="-90d", end_date="now"),
+        "device_type": random.choice(["MOBILE", "DESKTOP", "TABLET"])
+    })
+
+website_events_df = pd.DataFrame(website_events)
+
+# Exporting the Dtasets to the Output Directory
+datasets = {
+    "customers": customers_df,
+    "products": products_df,
+    "stores": stores_df,
+    "orders": orders_df,
+    "order_items": order_items_df,
+    "payments": payments_df,
+    "inventory": inventory_df,
+    "website_events": website_events_df
+}
+
+for name, dataframe in datasets.items():
+    file_path = output_repo/f"{name}.csv"
+    dataframe.to_csv(file_path, index=False)
+    print(f"{name}: {len(dataframe)} records saved")
+
+print("\nAll datasets generated successfully!")
 
