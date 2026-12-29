@@ -163,7 +163,6 @@ for i in range(1, ORDER_COUNT + 1):
     channel = random.choice(channels)
     customer_id = random.choice(customer_ids)
 
-    # Physical store is populated only for in-store purchases.
     store_id = random.choice(store_ids) if channel == "IN_STORE" else None
     order_date = fake.date_time_between(start_date="-1y", end_date="now")
 
@@ -204,62 +203,139 @@ order_items_df = pd.DataFrame(order_items)
 
 # Payments Dataset
 payments = []
+now = datetime.now()
+for payment_number, order in enumerate(orders_df.to_dict("records"), 1):
+    payment_timestamp = order["order_date"] + timedelta(minutes=random.randint(1, 60))
+    payment_timestamp = min(payment_timestamp, now)
 
-for _, order in orders_df.iterrows():
-    payment_date = order["order_date"] + timedelta(minutes=random.randint(1, 60))
-
-    payments.append({
-        "payment_id": f"PAY{len(payments) + 1:06d}",
-        "order_id": order["order_id"],
-        "payment_date": payment_date,
-        "payment_method": random.choice(["UPI", "CARD", "CASH", "WALLET"]),
-        "amount": order["total_amount"],
-        "payment_status": random.choices(["SUCCESS", "FAILED", "REFUNDED"], weights=[90, 7, 3])[0]
-    })
-
+    payments.append(
+        {
+            "payment_id": f"PAY{payment_number:06d}",
+            "order_id": order["order_id"],
+            "payment_date": payment_timestamp,
+            "payment_method": random.choice(["UPI", "CARD", "CASH", "WALLET"]),
+            "amount": order["total_amount"],
+            "payment_status": random.choices(
+                ["SUCCESS", "FAILED", "REFUNDED"], weights=[90, 7, 3]
+            )[0],
+        }
+    )
 payments_df = pd.DataFrame(payments)
 
 # Inventory Dataset
 inventory = []
-
-for _, product in products_df.iterrows():
-    for _, store in stores_df.iterrows():
-        inventory.append({
-            "inventory_id": f"INV{len(inventory) + 1:06d}",
-            "product_id": product["product_id"],
-            "store_id": store["store_id"],
-            "stock_quantity": random.randint(0, 500),
-            "reorder_level": random.randint(10, 50),
-            "updated_at": fake.date_time_between(start_date="-30d", end_date="now")
-        })
+for product in products_df.to_dict("records"):
+    for store in stores_df.to_dict("records"):
+        inventory.append(
+            {
+                "inventory_id": f"INV{len(inventory) + 1:06d}",
+                "product_id": product["product_id"],
+                "store_id": store["store_id"],
+                "stock_quantity": random.randint(0, 500),
+                "reorder_level": random.randint(10, 50),
+                "updated_at": fake.date_time_between(start_date="-30d", end_date="now"),
+            }
+        )
 
 inventory_df = pd.DataFrame(inventory)
 
 # Website Events Dataset
 website_events = []
-
 event_types = ["VIEW", "ADD_TO_CART", "PURCHASE"]
 
-for i in range(1, 10001):
-    website_events.append({
-        "event_id": f"EVT{i:07d}",
-        "customer_id": (
-            random.choice(customers_df["customer_id"].tolist())
-            if random.random() > 0.15
-            else None
-        ),
-        "session_id": f"SESSION{random.randint(1, 3000):05d}",
-        "product_id": (
-            random.choice(products_df["product_id"].tolist())
-            if random.random() > 0.10
-            else None
-        ),
-        "event_type": random.choice(event_types),
-        "event_timestamp": fake.date_time_between(start_date="-90d", end_date="now"),
-        "device_type": random.choice(["MOBILE", "DESKTOP", "TABLET"])
-    })
+for i in range(1, WEBSITE_EVENT_COUNT + 1):
+    website_events.append(
+        {
+            "event_id": f"EVT{i:07d}",
+            "customer_id": random.choice(customer_ids) if random.random() > 0.15 else None,
+            "session_id": f"SESSION{random.randint(1, 3000):05d}",
+            "product_id": random.choice(product_ids) if random.random() > 0.10 else None,
+            "event_type": random.choice(event_types),
+            "event_timestamp": fake.date_time_between(start_date="-90d", end_date="now"),
+            "device_type": random.choice(["MOBILE", "DESKTOP", "TABLET"]),
+        }
+    )
 
 website_events_df = pd.DataFrame(website_events)
+
+# Vadlidation before Export
+def validate_datasets(datasets):
+    """Raise an error if key relationships or core business rules are broken."""
+    errors = []
+
+    primary_keys = {
+        "customers": "customer_id",
+        "products": "product_id",
+        "stores": "store_id",
+        "orders": "order_id",
+        "order_items": "order_item_id",
+        "payments": "payment_id",
+        "inventory": "inventory_id",
+        "website_events": "event_id",
+    }
+
+    for dataset_name, key in primary_keys.items():
+        df = datasets[dataset_name]
+        if df[key].isna().any():
+            errors.append(f"{dataset_name}.{key} contains null values")
+        if df[key].duplicated().any():
+            errors.append(f"{dataset_name}.{key} contains duplicate values")
+
+    customer_set = set(datasets["customers"]["customer_id"])
+    product_set = set(datasets["products"]["product_id"])
+    store_set = set(datasets["stores"]["store_id"])
+    order_set = set(datasets["orders"]["order_id"])
+
+    orders_df_local = datasets["orders"]
+    items_df_local = datasets["order_items"]
+
+    if not orders_df_local["customer_id"].isin(customer_set).all():
+        errors.append("orders contains an invalid customer_id")
+    if not orders_df_local.loc[orders_df_local["store_id"].notna(), "store_id"].isin(store_set).all():
+        errors.append("orders contains an invalid store_id")
+    if not items_df_local["order_id"].isin(order_set).all():
+        errors.append("order_items contains an invalid order_id")
+    if not items_df_local["product_id"].isin(product_set).all():
+        errors.append("order_items contains an invalid product_id")
+
+    for dataset_name in ["payments"]:
+        if not datasets[dataset_name]["order_id"].isin(order_set).all():
+            errors.append(f"{dataset_name} contains an invalid order_id")
+
+    inventory_df_local = datasets["inventory"]
+    if not inventory_df_local["product_id"].isin(product_set).all():
+        errors.append("inventory contains an invalid product_id")
+    if not inventory_df_local["store_id"].isin(store_set).all():
+        errors.append("inventory contains an invalid store_id")
+    if inventory_df_local.duplicated(["product_id", "store_id"]).any():
+        errors.append("inventory contains duplicate product/store combinations")
+
+    events_df_local = datasets["website_events"]
+    if not events_df_local.loc[events_df_local["customer_id"].notna(), "customer_id"].isin(customer_set).all():
+        errors.append("website_events contains an invalid customer_id")
+    if not events_df_local.loc[events_df_local["product_id"].notna(), "product_id"].isin(product_set).all():
+        errors.append("website_events contains an invalid product_id")
+
+    calculated_item_totals = (
+        items_df_local.assign(calculated_total=items_df_local["quantity"] * items_df_local["unit_price"])
+        .groupby("order_id")["calculated_total"].sum()
+    )
+    recorded_order_totals = orders_df_local.set_index("order_id")["total_amount"]
+    differences = (calculated_item_totals - recorded_order_totals).abs()
+    if (differences > 0.01).any():
+        errors.append("one or more order totals do not match their order item totals")
+
+    if not datasets["products"]["product_name"].is_unique:
+        errors.append("products contains duplicate product_name values")
+    if (datasets["products"]["cost_price"] >= datasets["products"]["unit_price"]).any():
+        errors.append("one or more product cost prices are not below selling prices")
+    if (items_df_local["quantity"] <= 0).any():
+        errors.append("order_items contains a quantity less than or equal to zero")
+    if (inventory_df_local["stock_quantity"] < 0).any():
+        errors.append("inventory contains negative stock")
+
+    if errors:
+        raise ValueError("Dataset validation failed:\n- " + "\n- ".join(errors))
 
 # Exporting the Dtasets to the Output Directory
 datasets = {
@@ -270,13 +346,15 @@ datasets = {
     "order_items": order_items_df,
     "payments": payments_df,
     "inventory": inventory_df,
-    "website_events": website_events_df
+    "website_events": website_events_df,
 }
 
-for name, dataframe in datasets.items():
-    file_path = output_repo/f"{name}.csv"
-    dataframe.to_csv(file_path, index=False)
-    print(f"{name}: {len(dataframe)} records saved")
+validate_datasets(datasets)
 
-print("\nAll datasets generated successfully!")
+for name, dataframe in datasets.items():
+    output_path = OUTPUT_DIR / f"{name}.csv"
+    dataframe.to_csv(output_path, index=False)
+    print(f"{name}: {len(dataframe):,} records saved -> {output_path}")
+
+print("\nAll eight datasets generated and validation passed successfully!")
 
