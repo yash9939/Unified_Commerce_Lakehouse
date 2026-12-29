@@ -1,0 +1,201 @@
+product_id,product_name,category,brand,unit_price,cost_price,created_at
+PROD0001,Training Football - Size 7,Sports,Adidas,10714,6639.44,2024-12-17 02:04:09
+PROD0002,iPad Air - 256GB,Electronics,Apple,107889,68124.35,2025-11-13 05:51:08
+PROD0003,Galaxy S24 Ultra - Standard,Electronics,Samsung,145679,92571.11,2024-03-21 12:26:31
+PROD0004,Introduction to Algorithms - Paperback,Books,Oxford,1165,661.03,2026-06-01 12:26:55
+PROD0005,Air Max Trousers - Large,Clothing,Nike,5839,2956.35,2024-07-28 08:04:45
+PROD0006,Latitude 5450 - Pro,Electronics,Dell,70323,47575.76,2024-11-03 21:29:28
+PROD0007,Alienware Gaming Laptop - 512GB,Electronics,Dell,11885,6195.63,2024-03-06 22:21:32
+PROD0008,WH-1000XM5 Headphones - 256GB,Electronics,Sony,25433,14463.3,2024-02-18 19:25:30
+PROD0009,Oxford Advanced Learner's Dictionary - Revised Edition,Books,Oxford,278,210.69,2025-12-17 02:06:48
+PROD0010,MacBook Air M4 - Black,Electronics,Apple,28574,18694.45,2024-04-17 22:06:40
+PROD0011,Training Basketball - Size 8,Sports,Puma,9625,6744.17,2025-10-28 02:04:36
+PROD0012,Sun Expert Sunscreen - 200ml,Beauty,Lakme,1855,1227.58,2026-07-09 00:19:29
+PROD0013,iPhone 16 Pro - 512GB,Electronics,Apple,133907,76715.21,2025-04-30 10:55:25
+PROD0014,Air Zoom Pegasus - Large,Sports,Nike,15998,11874.5,2026-11-20 21:50:33
+PROD0015,Smart Front Load Washer - 200L,Home Appliances,LG,26957,14241.32,2024-01-21 15:46:49
+PROD0016,Galaxy Tab S10 - 512GB,Electronics,Samsung,122997,74571.76,2024-01-05 23:08:15
+PROD0017,Galaxy Tab S10 - 256GB,Electronics,Samsung,117767,75383.53,2026-01-19 11:22:21
+PROD0018,iPhone 16 Pro - Standard,Electronics,Apple,24200,16988.63,2025-01-31 03:44:57
+PROD0019,XPS 13 - Pro,Electronics,Dell,35799,18550.46,2026-12-22 06:02:40
+PROD0020,Latitude 5450 - 128GB,Electronics,Dell,98946,73237.63,2026-10-10 05:11:20
+PROD0021,Men Deep Face Wash - 100ml,Beauty,Nivea,995,571.72,2024-05-12 09:04:21
+PROD0022,Metcon Training Shoes - Large,Sports,Nike,6732,4449.08,2026-02-20 00:42:00
+PROD0023,Galaxy S24 Ultra - Pro,Electronics,Samsung,46747,29290.01,2026-06-08 11:52:15
+PROD0024,Total Repair Shampoo - 50ml,Beauty,L'Oreal,2381,1520.96,2025-04-27 21:20:34
+PROD0025,Inspiron 15 - Black,Electronics,Dell,29761,18836.9,2026-05-20 11:58:25
+PROD0026,Training Football - Large,Sports,Adidas,18533,9810.86,2025-05-21 03:28:51
+PROD0027,Rich Dad Poor Dad - Paperback,Books,Penguin,2821,2256.19,2026-12-19 20:50:41
+PROD0028,Oxford Advanced Learner's Dictionary - Paperback,Books,Oxford,210,166.05,2025-03-29 00:39:53
+PROD0029,Inverter Refrigerator - Standard,Home Appliances,LG,32982,18136.58,2024-12-16 10:48:17
+PROD0030,Alienware Gaming Laptop - 128GB,Electronics,Dell,137307,88481.66,2026-09-28 02:54:10
+PROD0031,OLED Smart TV - 300L,Home Appliances,LG,54565,42055.04,2024-08-04 14:44:50
+PROD0032,Air Zoom Pegasus - Medium,Sports,Nike,5894,3617.1,2026-05-29 08:57:17
+PROD0033,Air Max Trousers - Black,Clothing,Nike,6696,3880.74,2026-03-19 13:27:36
+PROD0034,Galaxy S25 - Black,Electronics,Samsung,129277,75701.35,2025-12-26 07:56:11
+PROD0035,PlayStation 5 - Silver,Electronics,Sony,137577,75177.44,2025-10-01 16:52:55
+PROD0036,The Subtle Art of Not Giving a F*ck - Hardcover,Books,HarperCollins,1365,771.65,2026-07-08 03:48:21
+PROD0037,Graphic Logo T-Shirt - Small,Clothing,Puma,1258,847.58,2026-05-10 11:49:07
+PROD0038,The Alchemist - Illustrated Edition,Books,Penguin,2370,1228.34,2026-06-07 01:38:24
+PROD0039,PlayStation 5 - 512GB,Electronics,Sony,92209,47685.85,2024-11-25 05:20:39
+PROD0040,XPS 13 - Standard,Electronics,Dell,134987,87856.98,2025-09-30 00:38:28
+PROD0041,Training Jacket - Black,Clothing,Adidas,9001,4925.62,2025-06-17 03:38:23
+PROD0042,Oxford Advanced Learner's Dictionary - Illustrated Edition,Books,Oxford,2230,1168.59,2024-07-21 02:22:15
+PROD0043,The Psychology of Money - Revised Edition,Books,HarperCollins,911,474.23,2026-07-11 09:20:55
+PROD0044,Bespoke Refrigerator - 1.5 Ton,Home Appliances,Samsung,10907,7662.86,2025-02-01 04:32:53
+PROD0045,MacBook Air M4 - 128GB,Electronics,Apple,71657,44508.5,2025-03-07 06:26:41
+PROD0046,Athletic Training Hoodie - XL,Clothing,Puma,9633,5528.04,2026-01-01 09:02:50
+PROD0047,Graphic Logo T-Shirt - Large,Clothing,Puma,951,652.21,2024-06-26 08:09:36
+PROD0048,Dri-FIT Running Shorts - Size 7,Sports,Nike,14237,9926.21,2025-10-02 00:54:24
+PROD0049,Sportswear Club Hoodie - XL,Clothing,Nike,9560,6279.34,2024-05-14 15:46:08
+PROD0050,Galaxy Buds3 - 256GB,Electronics,Samsung,78358,43980.6,2026-08-25 19:01:15
+PROD0051,Bravia Smart TV - 300L,Home Appliances,Sony,95872,56972.43,2026-03-08 07:48:36
+PROD0052,9to5 Primer - 200ml,Beauty,Lakme,2275,1407.62,2024-08-05 05:42:49
+PROD0053,Apple Watch Series 10 - 128GB,Electronics,Apple,88642,56479.79,2026-01-04 08:32:17
+PROD0054,Bespoke Refrigerator - 300L,Home Appliances,Samsung,11508,5786.16,2024-11-07 21:29:40
+PROD0055,iPhone 16 - Standard,Electronics,Apple,36209,18900.31,2025-04-25 17:00:26
+PROD0056,Revitalift Night Cream - 50ml,Beauty,L'Oreal,1846,1203.16,2026-04-14 05:15:08
+PROD0057,Essentials Hoodie - Small,Clothing,Adidas,2470,1926.55,2024-05-06 04:38:28
+PROD0058,Predator Football Boots - Size 7,Sports,Adidas,2754,2103.45,2024-11-25 00:49:38
+PROD0059,Ultraboost Running Shoes - Size 8,Sports,Adidas,12608,7381.94,2024-04-17 16:15:37
+PROD0060,Athletic Training Hoodie - Navy,Clothing,Puma,7479,5610.17,2024-02-22 23:51:03
+PROD0061,Extraordinary Oil Serum - Pack of 2,Beauty,L'Oreal,2578,1762.07,2025-02-02 07:37:07
+PROD0062,Inspiron 15 - 128GB,Electronics,Dell,148658,74677.89,2025-05-29 00:10:53
+PROD0063,iPhone 16 - 128GB,Electronics,Apple,88480,68972.53,2024-03-09 08:17:18
+PROD0064,Galaxy Buds3 - 512GB,Electronics,Samsung,37154,29042.5,2024-08-24 14:56:31
+PROD0065,Alienware Gaming Laptop - Silver,Electronics,Dell,45203,26187.9,2025-06-28 07:22:31
+PROD0066,Running Jacket - Black,Clothing,Nike,2053,1483.75,2026-05-20 01:00:40
+PROD0067,Rich Dad Poor Dad - Revised Edition,Books,Penguin,786,457.22,2026-10-26 06:46:03
+PROD0068,The Psychology of Money - Paperback,Books,HarperCollins,2627,1479.5,2026-08-04 14:48:26
+PROD0069,MacBook Air M4 - 512GB,Electronics,Apple,99884,56042.83,2025-09-16 06:56:17
+PROD0070,Velocity Running Shoes - Medium,Sports,Puma,9150,5962.35,2024-12-08 08:01:43
+PROD0071,Training Basketball - Medium,Sports,Puma,8728,6734.53,2026-11-27 07:19:59
+PROD0072,OLED Smart TV - Standard,Home Appliances,LG,8658,4568.74,2024-10-09 08:47:56
+PROD0073,Sports Track Pants - Small,Clothing,Puma,7239,5420.6,2024-04-14 13:36:06
+PROD0074,PlayStation 5 - Pro,Electronics,Sony,21557,10801.43,2025-12-26 05:57:17
+PROD0075,Sports Track Pants - XL,Clothing,Puma,2443,1688.44,2025-04-03 19:53:29
+PROD0076,Athletic Training Hoodie - Medium,Clothing,Puma,4591,2518.05,2024-11-25 05:14:24
+PROD0077,XPS 13 - 512GB,Electronics,Dell,125824,83736.39,2025-07-10 23:09:23
+PROD0078,Sportswear Club Hoodie - Black,Clothing,Nike,7307,4883.06,2025-11-08 23:45:10
+PROD0079,iPhone 16 - 256GB,Electronics,Apple,39327,20551.23,2025-01-30 13:07:50
+PROD0080,Bravia 4K TV - Black,Electronics,Sony,49073,32568.63,2026-03-22 20:18:38
+PROD0081,9to5 Primer - 100ml,Beauty,Lakme,3124,2107.93,2025-01-08 16:18:07
+PROD0082,Introduction to Algorithms - Revised Edition,Books,Oxford,756,475.48,2025-06-05 22:30:29
+PROD0083,Dri-FIT Running Shorts - Medium,Sports,Nike,1870,1107.93,2024-08-20 23:30:32
+PROD0084,Bravia Smart TV - 1.5 Ton,Home Appliances,Sony,7229,5564.0,2025-10-13 07:28:37
+PROD0085,Ultraboost Running Shoes - Size 9,Sports,Adidas,7383,5202.21,2026-04-01 01:05:25
+PROD0086,Air Max Trousers - Small,Clothing,Nike,1984,1202.51,2024-04-01 18:11:47
+PROD0087,Revitalift Night Cream - Pack of 2,Beauty,L'Oreal,4686,3585.92,2025-09-19 22:32:52
+PROD0088,Atomic Habits - Revised Edition,Books,Penguin,1814,1436.96,2025-02-25 22:00:04
+PROD0089,3-Stripes T-Shirt - Black,Clothing,Adidas,2832,2202.53,2026-04-25 11:33:35
+PROD0090,Odyssey Gaming Monitor - 128GB,Electronics,Samsung,72059,54720.29,2025-11-05 05:12:19
+PROD0091,Alienware Gaming Laptop - Standard,Electronics,Dell,56413,43123.5,2024-02-28 06:28:02
+PROD0092,The Subtle Art of Not Giving a F*ck - Paperback,Books,HarperCollins,251,139.01,2025-10-26 15:44:16
+PROD0093,Originals Track Pants - Navy,Clothing,Adidas,5742,4218.74,2025-11-24 10:52:28
+PROD0094,WindFree Air Conditioner - 300L,Home Appliances,Samsung,55964,41450.89,2024-10-25 19:15:33
+PROD0095,Sportswear Club Hoodie - Navy,Clothing,Nike,4365,2531.88,2026-06-30 16:23:56
+PROD0096,Odyssey Gaming Monitor - Standard,Electronics,Samsung,38336,23567.54,2026-04-29 00:42:04
+PROD0097,XPS 13 - Black,Electronics,Dell,20151,15265.95,2024-12-04 01:30:52
+PROD0098,Extraordinary Oil Serum - 200ml,Beauty,L'Oreal,1922,1076.07,2025-01-23 07:17:39
+PROD0099,Total Repair Shampoo - Pack of 2,Beauty,L'Oreal,3870,2340.95,2025-04-08 04:29:57
+PROD0100,Soft Moisturizing Cream - Pack of 2,Beauty,Nivea,1964,1113.35,2026-04-19 16:34:11
+PROD0101,EcoBubble Washing Machine - Standard,Home Appliances,Samsung,88511,49383.73,2026-02-18 18:52:01
+PROD0102,Bravia Smart TV - 200L,Home Appliances,Sony,45025,26275.73,2024-10-28 02:16:51
+PROD0103,WH-1000XM5 Headphones - Black,Electronics,Sony,28198,22278.3,2026-04-27 19:12:08
+PROD0104,Future Football Boots - Large,Sports,Puma,9646,5839.15,2025-04-14 12:00:59
+PROD0105,Computer Science Fundamentals - Paperback,Books,Oxford,2236,1386.1,2024-09-29 13:56:59
+PROD0106,Dri-FIT Training T-Shirt - Small,Clothing,Nike,9085,5445.05,2025-05-06 16:24:16
+PROD0107,9to5 Primer - Pack of 2,Beauty,Lakme,326,174.28,2024-12-17 18:25:36
+PROD0108,Sportswear Club Hoodie - Large,Clothing,Nike,4579,2534.8,2025-08-15 04:48:13
+PROD0109,Smart Front Load Washer - 2 Ton,Home Appliances,LG,36795,18819.8,2026-09-04 10:47:53
+PROD0110,WindFree Air Conditioner - 200L,Home Appliances,Samsung,80193,50551.19,2025-04-05 14:35:37
+PROD0111,Computer Science Fundamentals - Illustrated Edition,Books,Oxford,1434,904.74,2025-09-20 08:15:52
+PROD0112,Air Zoom Pegasus - Size 9,Sports,Nike,17258,9227.74,2024-07-31 00:46:55
+PROD0113,WH-1000XM5 Headphones - 128GB,Electronics,Sony,59828,34485.86,2026-04-16 23:19:44
+PROD0114,Men Deep Face Wash - Pack of 2,Beauty,Nivea,3672,1837.86,2024-03-12 11:55:53
+PROD0115,Soft Moisturizing Cream - 50ml,Beauty,Nivea,4510,3184.32,2025-05-26 18:25:35
+PROD0116,iPhone 16 Pro - Silver,Electronics,Apple,61651,37561.89,2025-05-31 15:38:59
+PROD0117,Galaxy Buds3 - Black,Electronics,Samsung,28343,22239.68,2024-03-21 06:12:38
+PROD0118,iPad Air - 128GB,Electronics,Apple,96559,66330.88,2025-11-20 21:33:00
+PROD0119,PlayStation 5 - 256GB,Electronics,Sony,42669,30547.86,2025-11-19 01:27:37
+PROD0120,The Alchemist - Hardcover,Books,Penguin,1380,899.95,2025-03-03 15:38:19
+PROD0121,The Alchemist - Paperback,Books,Penguin,2881,1793.47,2026-12-28 12:10:37
+PROD0122,Odyssey Gaming Monitor - Silver,Electronics,Samsung,115486,81898.34,2024-03-16 16:09:05
+PROD0123,Bespoke Refrigerator - Premium,Home Appliances,Samsung,74667,40184.76,2025-09-01 01:15:50
+PROD0124,Bespoke Refrigerator - 2 Ton,Home Appliances,Samsung,57108,39945.84,2025-07-11 05:14:05
+PROD0125,Bravia Smart TV - Premium,Home Appliances,Sony,51695,36351.69,2025-11-26 06:54:17
+PROD0126,Dri-FIT Training T-Shirt - Large,Clothing,Nike,3151,2157.35,2026-08-18 18:06:29
+PROD0127,Galaxy S25 - Standard,Electronics,Samsung,88892,55275.05,2025-06-03 02:13:21
+PROD0128,iPad Air - 512GB,Electronics,Apple,10106,5974.29,2025-06-29 07:23:36
+PROD0129,Velocity Running Shoes - Size 7,Sports,Puma,7387,4646.18,2024-05-02 04:25:14
+PROD0130,Training Basketball - Large,Sports,Puma,19504,13301.7,2025-07-17 14:41:24
+PROD0131,Computer Science Fundamentals - Revised Edition,Books,Oxford,1469,939.42,2025-09-06 15:11:47
+PROD0132,Training Football - Size 10,Sports,Adidas,14988,10531.89,2024-09-02 12:26:55
+PROD0133,The Psychology of Money - Hardcover,Books,HarperCollins,2243,1439.91,2024-11-13 19:22:12
+PROD0134,Ultraboost Running Shoes - Large,Sports,Adidas,6060,4227.79,2026-05-24 20:14:28
+PROD0135,Predator Football Boots - Size 8,Sports,Adidas,9799,6414.77,2024-10-08 17:45:02
+PROD0136,Galaxy S25 - 128GB,Electronics,Samsung,97867,51675.36,2024-01-13 22:23:08
+PROD0137,Home Theatre System - Standard,Home Appliances,Sony,32784,23009.08,2026-07-09 15:54:57
+PROD0138,Athletic Training Hoodie - Black,Clothing,Puma,3980,2953.04,2024-02-20 15:39:07
+PROD0139,DualCool Air Conditioner - 1.5 Ton,Home Appliances,LG,21313,10812.67,2026-04-17 23:33:49
+PROD0140,Soundbar HT-S2000 - 2 Ton,Home Appliances,Sony,34092,27109.3,2025-05-30 14:04:25
+PROD0141,Apple Watch Series 10 - Silver,Electronics,Apple,29091,18520.05,2025-05-16 23:41:57
+PROD0142,Men Deep Face Wash - Pack of 3,Beauty,Nivea,4815,2688.36,2024-06-13 05:58:50
+PROD0143,Sun Protect Lotion - 100ml,Beauty,Nivea,3245,2103.78,2024-03-04 20:12:52
+PROD0144,iPhone 16 Pro - Black,Electronics,Apple,73959,40253.77,2026-02-03 06:12:52
+PROD0145,Dri-FIT Training T-Shirt - XL,Clothing,Nike,390,299.44,2026-09-01 20:14:27
+PROD0146,OLED Smart TV - Premium,Home Appliances,LG,15970,11714.41,2026-12-20 23:19:40
+PROD0147,Galaxy Buds3 - Pro,Electronics,Samsung,67367,37238.19,2025-04-23 13:30:28
+PROD0148,DualCool Air Conditioner - 200L,Home Appliances,LG,93214,61091.27,2024-02-10 14:52:54
+PROD0149,Originals Track Pants - Black,Clothing,Adidas,1122,748.62,2026-10-29 12:51:32
+PROD0150,WH-1000XM5 Headphones - Pro,Electronics,Sony,41813,26632.31,2026-07-19 00:25:28
+PROD0151,Inverter Refrigerator - Premium,Home Appliances,LG,62901,44047.89,2024-06-04 19:46:48
+PROD0152,3-Stripes T-Shirt - Medium,Clothing,Adidas,9457,6417.86,2024-12-26 15:39:54
+PROD0153,Home Theatre System - 1.5 Ton,Home Appliances,Sony,60008,41033.21,2024-06-01 17:42:21
+PROD0154,Essentials Hoodie - Navy,Clothing,Adidas,8570,5382.15,2024-05-07 06:26:53
+PROD0155,MacBook Air M4 - 256GB,Electronics,Apple,126893,97601.33,2024-06-02 08:08:29
+PROD0156,iPhone 16 - Silver,Electronics,Apple,134433,85367.77,2025-12-17 14:12:09
+PROD0157,WF-1000XM5 Earbuds - Silver,Electronics,Sony,74812,56255.55,2026-02-25 04:51:55
+PROD0158,Soundbar HT-S2000 - Standard,Home Appliances,Sony,38347,27983.5,2025-08-23 09:28:33
+PROD0159,iPhone 16 - Pro,Electronics,Apple,146655,94648.07,2024-05-25 00:13:08
+PROD0160,Atomic Habits - Paperback,Books,Penguin,1129,657.51,2026-07-20 11:25:05
+PROD0161,EcoBubble Washing Machine - 300L,Home Appliances,Samsung,12155,8679.44,2026-11-30 12:43:15
+PROD0162,Revitalift Night Cream - 100ml,Beauty,L'Oreal,2020,1174.66,2024-01-28 11:28:48
+PROD0163,Soundbar HT-S2000 - Premium,Home Appliances,Sony,43904,33714.24,2024-08-06 21:44:17
+PROD0164,Essentials Hoodie - XL,Clothing,Adidas,1620,877.25,2025-05-23 04:08:26
+PROD0165,PlayStation 5 - Standard,Electronics,Sony,70623,43426.83,2025-03-31 23:21:59
+PROD0166,Metcon Training Shoes - Size 9,Sports,Nike,5507,3920.58,2026-12-27 16:28:46
+PROD0167,Galaxy S25 - Silver,Electronics,Samsung,26837,16758.64,2025-11-20 09:12:52
+PROD0168,Air Zoom Pegasus - Size 7,Sports,Nike,11342,7517.29,2026-11-23 05:27:30
+PROD0169,WF-1000XM5 Earbuds - 256GB,Electronics,Sony,118992,61718.74,2025-08-25 04:54:17
+PROD0170,Inverter Refrigerator - 1.5 Ton,Home Appliances,LG,57069,35202.62,2024-03-22 16:09:15
+PROD0171,WindFree Air Conditioner - 1.5 Ton,Home Appliances,Samsung,78556,61573.65,2026-11-30 14:56:27
+PROD0172,Absolute Matte Lipstick - 100ml,Beauty,Lakme,260,196.83,2026-12-25 09:57:25
+PROD0173,iPad Air - Standard,Electronics,Apple,109714,70556.41,2024-09-30 00:02:53
+PROD0174,Galaxy Tab S10 - 128GB,Electronics,Samsung,102211,60261.95,2024-09-16 02:05:16
+PROD0175,Atomic Habits - Illustrated Edition,Books,Penguin,1747,1320.79,2026-09-09 10:59:42
+PROD0176,Running Jacket - Medium,Clothing,Nike,7165,4739.41,2024-02-04 18:34:28
+PROD0177,Galaxy Tab S10 - Pro,Electronics,Samsung,67812,43838.35,2025-09-20 16:51:58
+PROD0178,Galaxy Buds3 - 128GB,Electronics,Samsung,81548,51436.47,2026-08-20 11:24:46
+PROD0179,Sports Track Pants - Medium,Clothing,Puma,775,477.91,2025-07-28 01:29:21
+PROD0180,Latitude 5450 - Standard,Electronics,Dell,115989,83193.62,2024-12-27 00:29:42
+PROD0181,Galaxy Tab S10 - Black,Electronics,Samsung,132523,102819.62,2025-05-02 08:17:40
+PROD0182,The Subtle Art of Not Giving a F*ck - Revised Edition,Books,HarperCollins,2698,1781.32,2025-02-18 05:06:26
+PROD0183,Ikigai - Illustrated Edition,Books,HarperCollins,1763,1194.55,2026-12-19 02:25:04
+PROD0184,Bespoke Refrigerator - Standard,Home Appliances,Samsung,88900,45172.81,2024-05-06 23:51:19
+PROD0185,Sun Protect Lotion - Pack of 2,Beauty,Nivea,3611,1952.5,2026-11-24 04:13:46
+PROD0186,Revitalift Night Cream - Pack of 3,Beauty,L'Oreal,3882,2152.64,2024-09-29 23:15:38
+PROD0187,Training Jacket - Small,Clothing,Adidas,4562,2799.84,2023-12-30 19:44:30
+PROD0188,Latitude 5450 - 512GB,Electronics,Dell,65485,41675.3,2024-05-06 06:31:31
+PROD0189,Introduction to Algorithms - Illustrated Edition,Books,Oxford,1532,1115.86,2026-10-30 17:54:07
+PROD0190,iPhone 16 Pro - 128GB,Electronics,Apple,109385,63823.63,2024-07-26 21:21:53
+PROD0191,Soundbar HT-S2000 - 200L,Home Appliances,Sony,57255,32960.64,2024-10-07 21:56:22
+PROD0192,DualCool Air Conditioner - 2 Ton,Home Appliances,LG,12735,8164.31,2025-11-08 19:32:21
+PROD0193,Home Theatre System - 300L,Home Appliances,Sony,72702,37487.02,2025-04-30 04:50:35
+PROD0194,Total Repair Shampoo - 100ml,Beauty,L'Oreal,2966,1682.51,2026-05-26 21:25:36
+PROD0195,MacBook Air M4 - Standard,Electronics,Apple,27987,20552.81,2025-07-06 22:16:17
+PROD0196,DualCool Air Conditioner - Premium,Home Appliances,LG,87426,44768.88,2024-03-31 06:36:43
+PROD0197,Dri-FIT Running Shorts - Large,Sports,Nike,1516,1189.88,2024-01-15 05:47:48
+PROD0198,Velocity Running Shoes - Size 8,Sports,Puma,7032,5286.44,2024-08-31 02:46:08
+PROD0199,Ultraboost Running Shoes - Size 10,Sports,Adidas,5493,3139.6,2025-10-08 15:46:27
+PROD0200,Athletic Training Hoodie - Large,Clothing,Puma,8058,5647.35,2026-12-20 15:49:44

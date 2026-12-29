@@ -1,0 +1,11 @@
+store_id,store_name,city,state,country,opening_date
+STORE001,ShopSphere Vijayawada Store,Vijayawada,Karnataka,India,2024-06-18
+STORE002,ShopSphere Kakinada Store,Kakinada,West Bengal,India,2024-10-08
+STORE003,ShopSphere Giridih Store,Giridih,Himachal Pradesh,India,2025-11-11
+STORE004,ShopSphere Patna Store,Patna,Manipur,India,2025-03-11
+STORE005,ShopSphere Kumbakonam Store,Kumbakonam,Bihar,India,2025-11-16
+STORE006,ShopSphere Bikaner Store,Bikaner,Manipur,India,2026-07-10
+STORE007,ShopSphere Raichur Store,Raichur,Tamil Nadu,India,2026-07-02
+STORE008,ShopSphere Bhopal Store,Bhopal,Haryana,India,2026-10-29
+STORE009,ShopSphere Nashik Store,Nashik,Andhra Pradesh,India,2025-08-29
+STORE010,ShopSphere Thrissur Store,Thrissur,Jharkhand,India,2024-01-16
